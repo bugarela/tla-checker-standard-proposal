@@ -1,0 +1,15 @@
+{
+  "description": "A record is a JSON object. A function whose domain is a non-empty set of strings is the same value as a record, so it is a JSON object too.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": ["person", "nested", "variant", "stringFunction"],
+        "firstState": { "person": { "name": "ana", "age": 30 }, "nested": { "inner": { "flag": true } }, "variant": { "tag": "Some", "value": 5 }, "stringFunction": { "a": 1, "b": 1 } }
+      }
+    }
+  ]
+}

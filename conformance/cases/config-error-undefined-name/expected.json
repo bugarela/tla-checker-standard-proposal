@@ -1,0 +1,5 @@
+{
+  "description": "The configuration file names an invariant that the module does not define.",
+  "status": "error",
+  "error": { "kind": "config" }
+}

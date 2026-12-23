@@ -1,0 +1,6 @@
+{
+  "protocol": "0.1",
+  "module": "Grid",
+  "config": "Grid.cfg",
+  "workers": "auto"
+}

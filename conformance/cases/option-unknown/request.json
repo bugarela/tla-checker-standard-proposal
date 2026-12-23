@@ -1,0 +1,6 @@
+{
+  "protocol": "0.1",
+  "module": "Counter",
+  "config": "Counter.cfg",
+  "options": { "no-such-option": true }
+}

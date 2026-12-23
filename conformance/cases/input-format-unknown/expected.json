@@ -1,0 +1,5 @@
+{
+  "description": "The request names an input format that no manifest lists, so a checker refuses the request instead of reading Counter.tla.",
+  "status": "error",
+  "error": { "kind": "unsupported" }
+}

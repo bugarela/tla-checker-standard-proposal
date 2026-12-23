@@ -1,0 +1,8 @@
+{
+  "description": "Three counters give 8000 states and one of them breaks the invariant. The request leaves the number of workers to the checker.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    { "kind": "invariant", "name": "Inv", "trace": { "vars": ["a", "b", "c"], "firstState": { "a": 0, "b": 0, "c": 0 }, "lastState": { "a": 19, "b": 19, "c": 19 }, "minStates": 58 } }
+  ]
+}

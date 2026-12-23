@@ -1,0 +1,5 @@
+{
+  "description": "The request names a configuration file that is not in the job folder.",
+  "status": "error",
+  "error": { "kind": "config" }
+}

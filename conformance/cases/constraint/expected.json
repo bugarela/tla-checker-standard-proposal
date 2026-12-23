@@ -1,0 +1,5 @@
+{
+  "description": "The counter grows forever, and the CONSTRAINT of the configuration file bounds the search.",
+  "requires": ["invariant", "constraint"],
+  "status": "ok"
+}

@@ -1,0 +1,8 @@
+{
+  "description": "One of two initial states breaks the invariant, so the counterexample has a single state.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    { "kind": "invariant", "name": "Inv", "trace": { "vars": ["x"], "firstState": { "x": "b" }, "lastState": { "x": "b" } } }
+  ]
+}

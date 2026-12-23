@@ -1,0 +1,5 @@
+{
+  "description": "The request uses a major protocol version that no checker of protocol 0 supports.",
+  "status": "error",
+  "error": { "kind": "protocol" }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "A set of model values is declared symmetric. One process takes the token and the invariant breaks.",
+  "requires": ["invariant", "symmetry"],
+  "status": "violation",
+  "violations": [
+    { "kind": "invariant", "name": "NobodyHolds", "trace": { "vars": ["holder"], "firstState": { "holder": { "#set": [] } }, "minStates": 2 } }
+  ]
+}

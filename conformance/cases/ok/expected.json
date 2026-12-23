@@ -1,0 +1,5 @@
+{
+  "description": "An invariant that holds in every reachable state.",
+  "requires": ["invariant"],
+  "status": "ok"
+}

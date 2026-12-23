@@ -1,0 +1,5 @@
+{
+  "description": "With weak fairness on the step the counter reaches 2 again and again.",
+  "requires": ["temporal", "fairness"],
+  "status": "ok"
+}

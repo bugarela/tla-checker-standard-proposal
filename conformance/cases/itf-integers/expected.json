@@ -1,0 +1,15 @@
+{
+  "description": "Integers are written as #bigint or, in the safe range, as plain numbers. TLC stops at 32 bits, so the largest value here is 2147483647.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": ["small", "zero", "negative", "large", "negativeLarge"],
+        "firstState": { "small": 42, "zero": 0, "negative": -7, "large": { "#bigint": "2147483647" }, "negativeLarge": { "#bigint": "-2147483647" } }
+      }
+    }
+  ]
+}

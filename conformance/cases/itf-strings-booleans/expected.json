@@ -1,0 +1,15 @@
+{
+  "description": "Strings are JSON strings and Booleans are JSON Booleans.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": ["word", "empty", "spaced", "quoted", "yes", "no"],
+        "firstState": { "word": "hello", "empty": "", "spaced": "two words", "quoted": "say \"hi\"", "yes": true, "no": false }
+      }
+    }
+  ]
+}

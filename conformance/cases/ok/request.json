@@ -1,0 +1,9 @@
+{
+  "protocol": "0.1",
+  "module": "Counter",
+  "config": "Counter.cfg",
+  "checkDeadlock": false,
+  "workers": 1,
+  "maxTraces": 1,
+  "requires": ["invariant"]
+}

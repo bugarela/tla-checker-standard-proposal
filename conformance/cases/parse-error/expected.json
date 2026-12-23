@@ -1,0 +1,5 @@
+{
+  "description": "The definition of Init on line 4 has no body.",
+  "status": "error",
+  "error": { "kind": "parse", "location": { "module": "Broken" } }
+}

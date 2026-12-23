@@ -1,0 +1,8 @@
+{
+  "description": "A counter cycles through 0, 1 and 2 forever and never reaches 5. The counterexample is a lasso.",
+  "requires": ["temporal", "fairness"],
+  "status": "violation",
+  "violations": [
+    { "kind": "temporal", "name": "Reaches5", "trace": { "vars": ["x"], "firstState": { "x": 0 }, "lasso": true, "minStates": 3 } }
+  ]
+}

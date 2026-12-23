@@ -1,0 +1,59 @@
+{
+  "description": "The shapes also hold for values that change from state to state. The log goes from the empty array to a longer array.",
+  "requires": [
+    "invariant"
+  ],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": [
+          "log",
+          "seen",
+          "count"
+        ],
+        "firstState": {
+          "log": [],
+          "seen": {
+            "#set": []
+          },
+          "count": {
+            "#map": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "lastState": {
+          "log": [
+            0,
+            1
+          ],
+          "seen": {
+            "#set": [
+              0,
+              1
+            ]
+          },
+          "count": {
+            "#map": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        "minStates": 3
+      }
+    }
+  ]
+}

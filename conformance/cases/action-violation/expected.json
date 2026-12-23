@@ -1,0 +1,8 @@
+{
+  "description": "The action property demands that x never grows, and the first step breaks it.",
+  "requires": ["action"],
+  "status": "violation",
+  "violations": [
+    { "kind": "action", "name": "NeverGrows", "trace": { "vars": ["x"], "firstState": { "x": 0 }, "lastState": { "x": 1 }, "minStates": 2 } }
+  ]
+}

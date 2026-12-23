@@ -1,0 +1,5 @@
+{
+  "protocol": "99.0",
+  "module": "Counter",
+  "config": "Counter.cfg"
+}

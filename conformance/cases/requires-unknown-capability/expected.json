@@ -1,0 +1,5 @@
+{
+  "description": "The request needs a capability that no checker knows, so a checker refuses the request instead of answering ok.",
+  "status": "error",
+  "error": { "kind": "unsupported" }
+}

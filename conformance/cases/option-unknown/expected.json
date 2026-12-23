@@ -1,0 +1,5 @@
+{
+  "description": "The request sets an option that no manifest declares, so a checker refuses the request.",
+  "status": "error",
+  "error": { "kind": "unsupported" }
+}

@@ -1,0 +1,5 @@
+{
+  "description": "A checker ignores a field of the request that it does not know.",
+  "requires": ["invariant"],
+  "status": "ok"
+}

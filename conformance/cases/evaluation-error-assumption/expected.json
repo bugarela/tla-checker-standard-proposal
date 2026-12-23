@@ -1,0 +1,5 @@
+{
+  "description": "The assumption applies a function to 2, which is outside its domain, so the assumption has no value.",
+  "status": "error",
+  "error": { "kind": "evaluation" }
+}

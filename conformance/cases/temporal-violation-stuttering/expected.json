@@ -1,0 +1,8 @@
+{
+  "description": "Without fairness the counter may stay at 0 forever. The counterexample is a lasso whose loop is a stuttering step.",
+  "requires": ["temporal"],
+  "status": "violation",
+  "violations": [
+    { "kind": "temporal", "name": "Reaches2", "trace": { "vars": ["x"], "firstState": { "x": 0 }, "lasso": true } }
+  ]
+}

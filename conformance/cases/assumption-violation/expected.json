@@ -1,0 +1,5 @@
+{
+  "description": "An ASSUME of the module is false, so no state is explored and there is no trace.",
+  "status": "violation",
+  "violations": [{ "kind": "assumption", "name": "NIsPositive" }]
+}

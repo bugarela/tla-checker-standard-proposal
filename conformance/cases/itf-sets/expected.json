@@ -1,0 +1,15 @@
+{
+  "description": "Every finite set is a #set, whatever expression built it, and the order of its elements is free.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": ["none", "ints", "strings", "bools", "interval", "nested", "built"],
+        "firstState": { "none": { "#set": [] }, "ints": { "#set": [1, 2, 3] }, "strings": { "#set": ["a", "b"] }, "bools": { "#set": [false, true] }, "interval": { "#set": [1, 2, 3] }, "nested": { "#set": [{ "#set": [] }, { "#set": [1] }, { "#set": [1, 2] }] }, "built": { "#set": [2, 4] } }
+      }
+    }
+  ]
+}

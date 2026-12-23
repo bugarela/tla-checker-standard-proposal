@@ -1,0 +1,5 @@
+{
+  "description": "The step applies a function to 3, which is outside its domain.",
+  "status": "error",
+  "error": { "kind": "evaluation" }
+}

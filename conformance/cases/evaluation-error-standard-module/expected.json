@@ -1,0 +1,5 @@
+{
+  "description": "The step takes the head of the empty sequence, which the Sequences module of the checker rejects.",
+  "status": "error",
+  "error": { "kind": "evaluation" }
+}

@@ -1,0 +1,794 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "checker.schema.json",
+    "$defs": {
+        "Manifest": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Manifest.json",
+            "type": "object",
+            "properties": {
+                "protocol": {
+                    "$ref": "ProtocolVersion.json"
+                },
+                "name": {
+                    "$ref": "Identifier.json"
+                },
+                "version": {
+                    "$ref": "Identifier.json"
+                },
+                "command": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "NonEmpty.json"
+                    },
+                    "minItems": 1,
+                    "description": "The argv prefix of the checker. A first element that is not absolute is resolved against the install folder."
+                },
+                "capabilities": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "Word.json"
+                    },
+                    "uniqueItems": true,
+                    "description": "Known values: invariant, temporal, fairness, action, deadlock, constraint, symmetry, view, alias, postcondition, workers. A client ignores a value that it does not know."
+                },
+                "experimentalCapabilities": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "Word.json"
+                    },
+                    "uniqueItems": true,
+                    "description": "Capabilities that the checker supports without confidence in its results yet. No value appears in both lists."
+                },
+                "compatibility": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "const": "tlc"
+                        },
+                        {
+                            "type": "string",
+                            "const": "apalache"
+                        }
+                    ],
+                    "description": "The checker whose behavior this checker follows where TLA+ leaves a result open."
+                },
+                "options": {
+                    "$ref": "#/$defs/RecordOption",
+                    "description": "The options of the checker's own that a request may set, by name.",
+                    "propertyNames": {
+                        "pattern": "^[a-z0-9-]+$"
+                    }
+                },
+                "install": {
+                    "$ref": "#/$defs/RecordArchive",
+                    "description": "One archive for each platform. A key is `<os>-<arch>`, with os in linux, macos, windows and arch in x86_64, arm64, or it is the word `any`.",
+                    "propertyNames": {
+                        "pattern": "^((linux|macos|windows)-(x86_64|arm64)|any)$"
+                    }
+                },
+                "requirements": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "NonEmpty.json"
+                    },
+                    "description": "What the checker needs on the machine and the archive doesn't bring, like \"Java 11 or later\". Each entry is text for a person."
+                },
+                "inputFormats": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "Word.json"
+                    },
+                    "uniqueItems": true,
+                    "description": "The input formats that the checker reads besides TLA+, by the name that the owner of each format chose."
+                }
+            },
+            "required": [
+                "protocol",
+                "name",
+                "version",
+                "command",
+                "capabilities"
+            ],
+            "description": "The manifest of a checker, as the document that a TOML parser returns.",
+            "$defs": {
+                "RecordOption": {
+                    "type": "object",
+                    "properties": {},
+                    "unevaluatedProperties": {
+                        "$ref": "Option.json"
+                    }
+                },
+                "RecordArchive": {
+                    "type": "object",
+                    "properties": {},
+                    "unevaluatedProperties": {
+                        "$ref": "Archive.json"
+                    }
+                }
+            }
+        },
+        "ProtocolVersion": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "ProtocolVersion.json",
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+$",
+            "description": "A protocol version, like `0.1`."
+        },
+        "Identifier": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Identifier.json",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$",
+            "description": "The name or the version of a checker, like `manyan` or `0.30.1`."
+        },
+        "NonEmpty": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "NonEmpty.json",
+            "type": "string",
+            "minLength": 1
+        },
+        "Word": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Word.json",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "A word of the standard, like `invariant` or `state-limit`. The lists of known words grow, so a reader accepts any word."
+        },
+        "Option": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Option.json",
+            "oneOf": [
+                {
+                    "$ref": "BooleanOption.json"
+                },
+                {
+                    "$ref": "IntegerOption.json"
+                },
+                {
+                    "$ref": "NumberOption.json"
+                },
+                {
+                    "$ref": "StringOption.json"
+                }
+            ]
+        },
+        "BooleanOption": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "BooleanOption.json",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "const": "boolean"
+                },
+                "default": {
+                    "type": "boolean"
+                },
+                "description": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "type"
+            ]
+        },
+        "IntegerOption": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "IntegerOption.json",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "const": "integer"
+                },
+                "default": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "type"
+            ]
+        },
+        "NumberOption": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "NumberOption.json",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "const": "number"
+                },
+                "default": {
+                    "type": "number"
+                },
+                "description": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "type"
+            ],
+            "description": "An option that may have a fraction, like `0.25`."
+        },
+        "StringOption": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "StringOption.json",
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "const": "string"
+                },
+                "default": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "choices": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "description": "The values that the checker accepts. Without it, any string is a value."
+                }
+            },
+            "required": [
+                "type"
+            ]
+        },
+        "Archive": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Archive.json",
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string",
+                    "pattern": "^https://.+\\.(tar\\.gz|tgz|zip)$"
+                },
+                "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "description": "The SHA-256 digest of the archive in lower-case hexadecimal."
+                },
+                "strip": {
+                    "type": "integer",
+                    "default": 0,
+                    "minimum": 0,
+                    "description": "The number of leading folders that the client removes from every path of the archive."
+                }
+            },
+            "required": [
+                "url",
+                "sha256"
+            ]
+        },
+        "Request": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Request.json",
+            "type": "object",
+            "properties": {
+                "protocol": {
+                    "$ref": "ProtocolVersion.json"
+                },
+                "module": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_]*[A-Za-z][A-Za-z0-9_]*$",
+                    "description": "Name of the root module. The job folder holds `<module>.tla`."
+                },
+                "config": {
+                    "type": "string",
+                    "pattern": "^[^/\\\\]+$",
+                    "description": "File name of the TLC configuration file in the job folder. The default is `<module>.cfg`."
+                },
+                "input": {
+                    "$ref": "Input.json",
+                    "description": "The file that holds the model in another format. Without it, the model is `<module>.tla`."
+                },
+                "checkDeadlock": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "workers": {
+                    "$ref": "Workers.json",
+                    "default": "auto"
+                },
+                "maxTraces": {
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1
+                },
+                "requires": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "Word.json"
+                    },
+                    "default": [],
+                    "description": "The capabilities that the check needs. A checker answers with an `unsupported` error for one that it does not know."
+                },
+                "timeLimit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "The number of seconds after which the checker should stop with the status `unknown` and the reason `timeout`."
+                },
+                "options": {
+                    "type": "object",
+                    "properties": {},
+                    "unevaluatedProperties": {
+                        "type": [
+                            "boolean",
+                            "number",
+                            "string"
+                        ]
+                    },
+                    "description": "Values for the options that the manifest declares, by name.",
+                    "propertyNames": {
+                        "pattern": "^[a-z0-9-]+$"
+                    }
+                }
+            },
+            "required": [
+                "protocol",
+                "module"
+            ],
+            "description": "What a client asks a checker to do with the job folder."
+        },
+        "Input": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Input.json",
+            "type": "object",
+            "properties": {
+                "format": {
+                    "$ref": "Word.json",
+                    "description": "A format that the manifest lists in `inputFormats`."
+                },
+                "file": {
+                    "type": "string",
+                    "pattern": "^[^/\\\\]+$",
+                    "description": "File name of the model in the job folder."
+                }
+            },
+            "required": [
+                "format",
+                "file"
+            ]
+        },
+        "Workers": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Workers.json",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "const": "auto"
+                },
+                {
+                    "$ref": "WorkerCount.json"
+                }
+            ]
+        },
+        "WorkerCount": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "WorkerCount.json",
+            "type": "integer",
+            "minimum": 1
+        },
+        "ResultCommon": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "ResultCommon.json",
+            "type": "object",
+            "properties": {
+                "protocol": {
+                    "$ref": "ProtocolVersion.json"
+                },
+                "checker": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "$ref": "Identifier.json"
+                        },
+                        "version": {
+                            "$ref": "Identifier.json"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "version"
+                    ],
+                    "description": "The checker that wrote the result."
+                },
+                "stats": {
+                    "$ref": "Stats.json"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "NonEmpty.json"
+                    }
+                },
+                "extensions": {
+                    "$ref": "#/$defs/RecordUnknown",
+                    "description": "Data of the checker's own, under a key that is the name of the checker."
+                }
+            },
+            "required": [
+                "protocol",
+                "checker"
+            ],
+            "description": "The fields that a result has whatever its status is.",
+            "$defs": {
+                "RecordUnknown": {
+                    "type": "object",
+                    "properties": {},
+                    "unevaluatedProperties": {}
+                }
+            }
+        },
+        "Stats": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Stats.json",
+            "type": "object",
+            "properties": {
+                "distinctStates": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "generatedStates": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "exploredTransitions": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "depth": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "Ok": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Ok.json",
+            "type": "object",
+            "properties": {
+                "protocol": {
+                    "$ref": "ProtocolVersion.json"
+                },
+                "checker": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "$ref": "Identifier.json"
+                        },
+                        "version": {
+                            "$ref": "Identifier.json"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "version"
+                    ],
+                    "description": "The checker that wrote the result."
+                },
+                "stats": {
+                    "$ref": "Stats.json"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "NonEmpty.json"
+                    }
+                },
+                "extensions": {
+                    "$ref": "#/$defs/RecordUnknown",
+                    "description": "Data of the checker's own, under a key that is the name of the checker."
+                },
+                "status": {
+                    "type": "string",
+                    "const": "ok"
+                },
+                "search": {
+                    "$ref": "Word.json",
+                    "description": "Known values: exhaustive, bounded, sampled, proof. A reader takes a value that it does not know as sampled."
+                }
+            },
+            "required": [
+                "protocol",
+                "checker",
+                "status",
+                "search"
+            ],
+            "description": "The search finished and found no violation.",
+            "$defs": {
+                "RecordUnknown": {
+                    "type": "object",
+                    "properties": {},
+                    "unevaluatedProperties": {}
+                }
+            }
+        },
+        "Violation": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Violation.json",
+            "type": "object",
+            "properties": {
+                "protocol": {
+                    "$ref": "ProtocolVersion.json"
+                },
+                "checker": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "$ref": "Identifier.json"
+                        },
+                        "version": {
+                            "$ref": "Identifier.json"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "version"
+                    ],
+                    "description": "The checker that wrote the result."
+                },
+                "stats": {
+                    "$ref": "Stats.json"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "NonEmpty.json"
+                    }
+                },
+                "extensions": {
+                    "$ref": "#/$defs/RecordUnknown",
+                    "description": "Data of the checker's own, under a key that is the name of the checker."
+                },
+                "status": {
+                    "type": "string",
+                    "const": "violation"
+                },
+                "violations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "ViolationEntry.json"
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": [
+                "protocol",
+                "checker",
+                "status",
+                "violations"
+            ],
+            "description": "The checker found at least one violation.",
+            "$defs": {
+                "RecordUnknown": {
+                    "type": "object",
+                    "properties": {},
+                    "unevaluatedProperties": {}
+                }
+            }
+        },
+        "ViolationEntry": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "ViolationEntry.json",
+            "type": "object",
+            "properties": {
+                "kind": {
+                    "$ref": "Word.json",
+                    "description": "Known values: invariant, temporal, action, deadlock, assumption, postcondition. A reader still reports a violation of a kind that it does not know."
+                },
+                "name": {
+                    "$ref": "NonEmpty.json",
+                    "description": "The name of the violated property. A checker leaves it out only when it cannot tell which property failed."
+                },
+                "trace": {
+                    "type": "string",
+                    "pattern": "^traces/[^/\\\\]+\\.itf\\.json$",
+                    "description": "Path of an ITF file, relative to the job folder. A checker leaves it out only when it has no counterexample to show."
+                }
+            },
+            "required": [
+                "kind"
+            ]
+        },
+        "Unknown": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Unknown.json",
+            "type": "object",
+            "properties": {
+                "protocol": {
+                    "$ref": "ProtocolVersion.json"
+                },
+                "checker": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "$ref": "Identifier.json"
+                        },
+                        "version": {
+                            "$ref": "Identifier.json"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "version"
+                    ],
+                    "description": "The checker that wrote the result."
+                },
+                "stats": {
+                    "$ref": "Stats.json"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "NonEmpty.json"
+                    }
+                },
+                "extensions": {
+                    "$ref": "#/$defs/RecordUnknown",
+                    "description": "Data of the checker's own, under a key that is the name of the checker."
+                },
+                "status": {
+                    "type": "string",
+                    "const": "unknown"
+                },
+                "reason": {
+                    "type": "string",
+                    "pattern": "^([a-z][a-z0-9-]*|[A-Za-z0-9][A-Za-z0-9._+-]*:.+)$",
+                    "description": "Known values: timeout, memory, state-limit, interrupted, incomplete. A reason of the checker's own is `<name of the checker>:<name>`. A reader takes a value that it does not know as incomplete."
+                },
+                "message": {
+                    "type": "string",
+                    "description": "Text for a person about the reason."
+                }
+            },
+            "required": [
+                "protocol",
+                "checker",
+                "status",
+                "reason"
+            ],
+            "description": "The search stopped before it could give a verdict.",
+            "$defs": {
+                "RecordUnknown": {
+                    "type": "object",
+                    "properties": {},
+                    "unevaluatedProperties": {}
+                }
+            }
+        },
+        "Error": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Error.json",
+            "type": "object",
+            "properties": {
+                "protocol": {
+                    "$ref": "ProtocolVersion.json"
+                },
+                "checker": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "$ref": "Identifier.json"
+                        },
+                        "version": {
+                            "$ref": "Identifier.json"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "version"
+                    ],
+                    "description": "The checker that wrote the result."
+                },
+                "stats": {
+                    "$ref": "Stats.json"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "NonEmpty.json"
+                    }
+                },
+                "extensions": {
+                    "$ref": "#/$defs/RecordUnknown",
+                    "description": "Data of the checker's own, under a key that is the name of the checker."
+                },
+                "status": {
+                    "type": "string",
+                    "const": "error"
+                },
+                "error": {
+                    "$ref": "ErrorDetail.json"
+                }
+            },
+            "required": [
+                "protocol",
+                "checker",
+                "status",
+                "error"
+            ],
+            "description": "The checker could not check the job.",
+            "$defs": {
+                "RecordUnknown": {
+                    "type": "object",
+                    "properties": {},
+                    "unevaluatedProperties": {}
+                }
+            }
+        },
+        "ErrorDetail": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "ErrorDetail.json",
+            "type": "object",
+            "properties": {
+                "kind": {
+                    "$ref": "Word.json",
+                    "description": "Known values: parse, config, evaluation, typecheck, unsupported, protocol, internal. A reader takes a value that it does not know as internal."
+                },
+                "message": {
+                    "$ref": "NonEmpty.json"
+                },
+                "location": {
+                    "type": "object",
+                    "properties": {
+                        "module": {
+                            "$ref": "NonEmpty.json"
+                        },
+                        "file": {
+                            "$ref": "NonEmpty.json"
+                        },
+                        "line": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "column": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": [
+                        "line"
+                    ],
+                    "description": "Where the error is. It names a module, or a file of the job folder that is not a module, like the `.cfg` file."
+                },
+                "trace": {
+                    "type": "string",
+                    "pattern": "^traces/[^/\\\\]+\\.itf\\.json$",
+                    "description": "Path of an ITF file that ends in the state where the error happened."
+                }
+            },
+            "required": [
+                "kind",
+                "message"
+            ]
+        },
+        "Result": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "Result.json",
+            "oneOf": [
+                {
+                    "$ref": "Ok.json"
+                },
+                {
+                    "$ref": "Violation.json"
+                },
+                {
+                    "$ref": "Unknown.json"
+                },
+                {
+                    "$ref": "Error.json"
+                }
+            ],
+            "description": "What a checker found in the job folder. The `status` decides which other fields the result has."
+        }
+    }
+}

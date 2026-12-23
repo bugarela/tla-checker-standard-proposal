@@ -1,0 +1,15 @@
+{
+  "description": "A function is a #map, unless its domain is 1..n, which makes it a sequence, or a non-empty set of strings, which makes it a record.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": ["byInt", "byBool", "byTuple", "bySet", "fromZero", "fromOne", "noDomain"],
+        "firstState": { "byInt": { "#map": [[3, 6], [5, 10]] }, "byBool": { "#map": [[false, 0], [true, 1]] }, "byTuple": { "#map": [[[1, 2], "v"], [[3, 4], "v"]] }, "bySet": { "#map": [[{ "#set": [1] }, "one"]] }, "fromZero": { "#map": [[0, "a"], [1, "a"]] }, "fromOne": [1, 4, 9], "noDomain": [] }
+      }
+    }
+  ]
+}

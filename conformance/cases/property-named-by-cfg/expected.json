@@ -1,0 +1,17 @@
+{
+  "description": "TLC checks the property []Small as an invariant and calls it Small. The result names the property as the configuration file writes it.",
+  "requires": ["temporal"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "AlwaysSmall",
+      "trace": {
+        "vars": ["x"],
+        "firstState": { "x": 0 },
+        "lastState": { "x": 2 },
+        "minStates": 3
+      }
+    }
+  ]
+}

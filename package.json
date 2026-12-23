@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "schemas": "tsp compile schemas/checker.tsp"
+  },
+  "devDependencies": {
+    "@typespec/compiler": "^1.19.0",
+    "@typespec/json-schema": "^1.19.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "description": "A function on a set of model values is a #map whose keys are the names of the model values, not a record.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": ["votes"],
+        "firstState": { "votes": { "#map": [["p1", 0], ["p2", 0]] } }
+      }
+    }
+  ]
+}

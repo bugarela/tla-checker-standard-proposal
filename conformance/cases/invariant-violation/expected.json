@@ -1,0 +1,12 @@
+{
+  "description": "A counter breaks its invariant after three steps. Every counterexample starts at 0 and ends at 3.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Inv",
+      "trace": { "vars": ["x", "even"], "firstState": { "x": 0, "even": true }, "lastState": { "x": 3, "even": false }, "minStates": 4 }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "The value shapes nest in each other without a change.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": ["queue", "owners", "option", "index"],
+        "firstState": { "queue": [{ "id": 1, "tags": { "#set": ["x", "y"] } }, { "id": 2, "tags": { "#set": [] } }], "owners": { "#map": [[10, { "#set": [[10, "o"]] }], [20, { "#set": [[20, "o"]] }]] }, "option": { "tag": "Some", "value": { "tag": "Pair", "value": [1, { "#set": [true] }] } }, "index": { "a": { "#map": [[[1, 1], [{ "n": 1 }]]] }, "b": { "#map": [[[1, 1], [{ "n": 1 }]]] } } }
+      }
+    }
+  ]
+}

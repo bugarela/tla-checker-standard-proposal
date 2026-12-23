@@ -1,0 +1,6 @@
+{
+  "protocol": "0.1",
+  "module": "Clock",
+  "config": "Clock.cfg",
+  "timeLimit": 1
+}

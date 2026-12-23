@@ -1,0 +1,5 @@
+{
+  "protocol": "0.1",
+  "module": "Seqs",
+  "config": "Seqs.cfg"
+}

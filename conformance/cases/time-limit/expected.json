@@ -1,0 +1,5 @@
+{
+  "description": "Four counters give a million million states, which no search finishes within the time limit of one second. The runner stops a checker that ignores the limit.",
+  "status": "unknown",
+  "reasons": ["timeout", "interrupted"]
+}

@@ -1,0 +1,5 @@
+{
+  "description": "The third line of the configuration file is not a statement of a TLC configuration file.",
+  "status": "error",
+  "error": { "kind": "config" }
+}

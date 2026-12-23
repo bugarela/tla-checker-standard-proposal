@@ -1,0 +1,17 @@
+{
+  "description": "Ledger extends SeqLib from the job folder and uses it to sum and reverse the log.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Inv",
+      "trace": {
+        "vars": ["log", "total", "newestFirst"],
+        "firstState": { "log": [], "total": 0, "newestFirst": [] },
+        "lastState": { "log": [1, 2, 3], "total": 6, "newestFirst": [3, 2, 1] },
+        "minStates": 4
+      }
+    }
+  ]
+}

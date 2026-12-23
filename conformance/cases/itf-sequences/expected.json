@@ -1,0 +1,15 @@
+{
+  "description": "Sequences and tuples are JSON arrays, and the empty sequence is the empty array.",
+  "requires": ["invariant"],
+  "status": "violation",
+  "violations": [
+    {
+      "kind": "invariant",
+      "name": "Never",
+      "trace": {
+        "vars": ["none", "seq", "tuple", "nested", "appended"],
+        "firstState": { "none": [], "seq": [1, 2, 3], "tuple": [1, "a", true], "nested": [[1], []], "appended": [1, 2] }
+      }
+    }
+  ]
+}

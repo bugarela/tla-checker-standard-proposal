@@ -1,0 +1,5 @@
+{
+  "description": "The root module extends a module that is neither standard nor in the job folder.",
+  "status": "error",
+  "error": { "kind": "parse" }
+}

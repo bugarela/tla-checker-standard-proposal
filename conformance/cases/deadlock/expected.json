@@ -1,0 +1,8 @@
+{
+  "description": "The counter stops at 2 and the request asks for the deadlock check.",
+  "requires": ["deadlock"],
+  "status": "violation",
+  "violations": [
+    { "kind": "deadlock", "trace": { "vars": ["x"], "firstState": { "x": 0 }, "lastState": { "x": 2 }, "minStates": 3 } }
+  ]
+}
